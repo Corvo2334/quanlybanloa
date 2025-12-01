@@ -1,0 +1,151 @@
+/* ==== CONTACT FORM — THEME: BLACK + YELLOW ==== */
+:root{
+  /* Theme */
+  --brand:#111111;            /* đen header */
+  --accent:#f7c600;           /* vàng chủ đạo */
+  --accent-2:#ffd84d;         /* vàng nhạt */
+  --bg:#f5f7fb;               /* nền xám rất nhạt */
+  --text:#0f172a;             /* chữ chính */
+  --muted:#6b7280;            /* chữ phụ */
+  --card:#ffffff;             /* nền khối */
+  --border:#e5e7eb;           /* viền */
+  --border-2:#d1d5db;         /* viền đậm hơn */
+  --danger:#dc2626;           /* đỏ cảnh báo */
+  --ok:#16a34a;               /* xanh xác nhận */
+  --ring: 0 0 0 3px rgba(247,198,0,.25); /* quầng vàng */
+}
+
+/* Reset nhỏ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;color:var(--text);background:var(--bg);}
+
+/* Container + Title */
+.container{max-width:880px;margin:28px auto;padding:0 16px;}
+.title{
+  margin:8px 0 18px;
+  font-size:32px;font-weight:800;letter-spacing:.2px;
+  position:relative;display:inline-block;color:var(--brand);
+}
+.title:after{
+  content:"";position:absolute;left:0;right:0;bottom:-8px;height:5px;
+  background:linear-gradient(90deg,var(--accent),transparent 70%);
+  border-radius:6px;
+}
+
+/* Card form */
+.form{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 10px 20px rgba(0,0,0,.04), 0 2px 6px rgba(0,0,0,.05);
+}
+
+/* Layout */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;}
+.field{display:flex;flex-direction:column}
+.field.full{grid-column:1 / -1}
+
+/* Label + dấu * vàng */
+label{font-weight:700;margin:10px 0 6px;color:#1f2937;}
+.req{color:var(--accent);font-weight:900}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="file"],
+select,textarea{
+  width:100%;padding:12px 12px;border:1px solid var(--border-2);
+  border-radius:12px;background:#fff;font:inherit;color:var(--text);
+  transition:border-color .2s, box-shadow .2s, transform .06s;
+}
+
+/* Hover nhẹ */
+input:hover,select:hover,textarea:hover{
+  border-color:#c6cbd6;
+}
+
+/* Focus viền vàng + quầng */
+input:focus,select:focus,textarea:focus{
+  outline:0;border-color:var(--accent);
+  box-shadow:var(--ring);
+}
+
+/* Textarea */
+textarea{min-height:160px;resize:vertical}
+
+/* Hint */
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+/* Select: mũi tên custom */
+select{
+  appearance:none;background-image:
+   linear-gradient(45deg, transparent 50%, var(--brand) 50%),
+   linear-gradient(135deg, var(--brand) 50%, transparent 50%),
+   linear-gradient(to right, #ddd, #ddd);
+  background-position: calc(100% - 16px) calc(50% - 3px),
+                       calc(100% - 11px) calc(50% - 3px),
+                       calc(100% - 2.2rem) 50%;
+  background-size: 6px 6px, 6px 6px, 1px 60%;
+  background-repeat:no-repeat;
+}
+
+/* File input: border nét + pointer */
+input[type="file"]{
+  padding:10px;border-style:dashed;border-color:#cfd3dd;cursor:pointer;
+}
+input[type="file"]:hover{border-color:var(--accent);}
+
+/* Consent (checkbox) */
+.consent{display:flex;align-items:center;gap:10px;margin-top:6px;line-height:1.4}
+.consent a{color:var(--brand);font-weight:700;position:relative}
+.consent a:after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;
+  background:linear-gradient(90deg,var(--accent),transparent 70%);border-radius:3px;opacity:.8;
+}
+input[type="checkbox"]{accent-color:var(--accent)}
+
+/* Actions + Buttons */
+.actions{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+
+.btn{
+  padding:11px 18px;border:0;border-radius:12px;cursor:pointer;
+  background:#f3f4f6;color:#111;font-weight:700;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.08);
+  transition:transform .07s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-primary{
+  background:linear-gradient(180deg,var(--brand) 0%, #222 35%, #111 100%);
+  color:#fff;border:1px solid #0a0a0a;
+  position:relative;
+}
+.btn-primary:before{
+  /* viền sáng vàng rất mảnh */
+  content:"";position:absolute;inset:-1px;border-radius:13px;
+  padding:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+}
+.btn-primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(17,17,17,.25), 0 2px 6px rgba(17,17,17,.2);
+  filter:saturate(1.05);
+}
+.btn:active{transform:translateY(0) scale(.99)}
+
+/* Success & error banners (nếu có dùng) */
+.success{background:rgba(22,163,74,.08);color:var(--ok);border:1px solid rgba(22,163,74,.25);padding:10px;border-radius:10px}
+.fail{background:rgba(220,38,38,.08);color:var(--danger);border:1px solid rgba(220,38,38,.25);padding:10px;border-radius:10px}
+
+/* Card viền nhấn khi hover nhẹ toàn form */
+.form:hover{box-shadow:0 14px 28px rgba(0,0,0,.06),0 4px 10px rgba(0,0,0,.06)}
+
+/* Focus-visible cho accessibility */
+:focus-visible{outline:0;box-shadow:var(--ring)}
+
+/* Responsive */
+@media(max-width:680px){
+  .row{grid-template-columns:1fr}
+  .title{font-size:26px}
+}
